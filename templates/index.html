@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Prediction</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🏦 Loan Approval System</h2>
+
+    <form action="/predict" method="post">
+
+        <!-- Personal -->
+        <div class="section">
+            <h3>Personal Details</h3>
+            <div class="grid">
+
+                <div>
+                    <label>Loan ID</label>
+                    <input name="Loan_ID" value="{{ form_data.Loan_ID if form_data else '' }}">
+                </div>
+
+                <div>
+                    <label>Gender</label>
+                    <select name="Gender">
+                        <option value="0" {% if form_data and form_data.Gender=='0' %}selected{% endif %}>Male</option>
+                        <option value="1" {% if form_data and form_data.Gender=='1' %}selected{% endif %}>Female</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Marital Status</label>
+                    <select name="Married">
+                        <option value="0" {% if form_data and form_data.Married=='0' %}selected{% endif %}>No</option>
+                        <option value="1" {% if form_data and form_data.Married=='1' %}selected{% endif %}>Yes</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Dependents</label>
+                    <input name="Dependents" value="{{ form_data.Dependents if form_data else '' }}">
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Education -->
+        <div class="section">
+            <h3>Education & Employment</h3>
+            <div class="grid">
+
+                <div>
+                    <label>Education</label>
+                    <select name="Education">
+                        <option value="0" {% if form_data and form_data.Education=='0' %}selected{% endif %}>Graduate</option>
+                        <option value="1" {% if form_data and form_data.Education=='1' %}selected{% endif %}>Not Graduate</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Self Employed</label>
+                    <select name="Self_Employed">
+                        <option value="0" {% if form_data and form_data.Self_Employed=='0' %}selected{% endif %}>No</option>
+                        <option value="1" {% if form_data and form_data.Self_Employed=='1' %}selected{% endif %}>Yes</option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Financial -->
+        <div class="section">
+            <h3>Financial Details</h3>
+            <div class="grid">
+
+                <div>
+                    <label>Applicant Income</label>
+                    <input name="ApplicantIncome" value="{{ form_data.ApplicantIncome if form_data else '' }}">
+                </div>
+
+                <div>
+                    <label>Coapplicant Income</label>
+                    <input name="CoapplicantIncome" value="{{ form_data.CoapplicantIncome if form_data else '' }}">
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Loan -->
+        <div class="section">
+            <h3>Loan Details</h3>
+            <div class="grid">
+
+                <div>
+                    <label>Loan Amount</label>
+                    <input name="LoanAmount" value="{{ form_data.LoanAmount if form_data else '' }}">
+                </div>
+
+                <div>
+                    <label>Loan Term (in Months)</label>
+                    <input name="Loan_Amount_Term" placeholder="e.g., 360 = 30 years"
+                           value="{{ form_data.Loan_Amount_Term if form_data else '' }}">
+                </div>
+
+                <div>
+                    <label>Credit History</label>
+                    <select name="Credit_History">
+                        <option value="1" {% if form_data and form_data.Credit_History=='1' %}selected{% endif %}>Good</option>
+                        <option value="0" {% if form_data and form_data.Credit_History=='0' %}selected{% endif %}>Bad</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Property Area</label>
+                    <select name="Property_Area">
+                        <option value="0" {% if form_data and form_data.Property_Area=='0' %}selected{% endif %}>Rural</option>
+                        <option value="1" {% if form_data and form_data.Property_Area=='1' %}selected{% endif %}>Semiurban</option>
+                        <option value="2" {% if form_data and form_data.Property_Area=='2' %}selected{% endif %}>Urban</option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+
+        <button type="submit">Check Loan Eligibility</button>
+
+    </form>
+
+    <h3 class="{{ css_class }}">{{ prediction_text }}</h3>
+    <p style="text-align:center; font-size:14px; margin-top:10px;">
+    {{ reason_text }}
+</p>
+
+</div>
+
+</body>
+</html>
